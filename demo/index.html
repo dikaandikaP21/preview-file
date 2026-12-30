@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo itg-file-preview</title>
+    <style>
+        body { font-family: "Segoe UI", sans-serif; margin: 0 auto; max-width: 960px; padding: 1rem; color: #23272f; }
+        h2 { font-size: 1.05rem; margin-top: 2rem; }
+        code { background: #eef0f3; padding: 0 .25rem; }
+    </style>
+</head>
+<body>
+<div id="app">
+    <h1>Demo &lt;itg-file-preview&gt;</h1>
+
+    <h2>Banyak file sekaligus: <code>:files="daftar"</code></h2>
+    <itg-file-preview :files="daftar" height="420px" @error="catat"></itg-file-preview>
+
+    <h2>Satu file: <code>:src="..."</code></h2>
+    <itg-file-preview src="contoh/lorem-ipsum.docx" height="420px"></itg-file-preview>
+
+    <h2>Catatan gagal (event <code>error</code>)</h2>
+    <ul id="catatan">
+        <li v-for="c in galat">{{ c.src || '(kosong)' }}: {{ c.alasan }}</li>
+    </ul>
+</div>
+<script src="vue.min.js"></script>
+<script src="../js/itg-file-preview.js"></script>
+<script>
+new Vue({
+    el: '#app',
+    data: {
+        galat: [],
+        // Kunci file_dst/file_name/type sama dengan data file di aplikasi Integra.
+        daftar: [
+            { file_dst: 'contoh/lorem-ipsum.docx', file_name: 'Lorem Ipsum.docx' },
+            { file_dst: 'contoh/lorem-ipsum.pdf', file_name: 'Lorem Ipsum.pdf' },
+            { file_dst: 'contoh/gambar.png' },
+            { file_dst: 'contoh/tanpa-ekstensi', file_name: 'DOCX tanpa ekstensi' },
+            { file_dst: 'contoh/tidak-ada.docx' },
+            { file_dst: 'contoh/rusak.docx' },
+            { file_dst: 'contoh/rekap.xlsx' },
+            { file_dst: '' }
+        ]
+    },
+    methods: {
+        catat: function (e) { this.galat.push(e); }
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "itg-file-preview-pustaka",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sumber bangun pustaka penampil DOCX untuk itg-file-preview",
+  "scripts": {
+    "bangun": "node bangun.cjs"
+  },
+  "dependencies": {
+    "@docx-editor.dev/core": "2.46.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  }
+}
