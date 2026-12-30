@@ -220,6 +220,10 @@ npm run bangun
 
 Hasilnya masuk ke `js/docx-editor/<versi>/`, termasuk `LISENSI.txt`. Sesudah itu ubah `VERSI_PUSTAKA` di `itg-file-preview.js`, periksa lisensi paket yang ikut (hanya lisensi permisif), dan uji ulang dengan dokumen Anda. Hapus folder `node_modules` sebelum menyalin proyek.
 
+## Lisensi
+
+Kode komponen berlisensi MIT, lihat [LICENSE](LICENSE). Berkas pihak ketiga tetap memakai lisensinya sendiri: penampil DOCX di `js/docx-editor/` (Apache-2.0 beserta paket ikutannya, rinciannya di `js/docx-editor/2.46.0/LISENSI.txt`) dan `demo/vue.min.js` (Vue, MIT).
+
 ## Demo
 
 File di `demo/contoh/` adalah berkas dummy (Lorem Ipsum) dan berkas yang sengaja kosong atau rusak untuk menguji pesan gagal.
